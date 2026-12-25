@@ -1,21 +1,29 @@
 <?php
-include('database.php');
+
+include ('database.php');
+$tag =$pdo->query('SELECT * FROM tags');
+$tag= $tag->fetchAll(PDO:: FETCH_ASSOC);
+
+
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 var_dump($_POST);
 $nom = $_POST['nom'];
 
-$stm = $pdo->prepare(
-    'INSERT INTO tags (nom) VALUES (?)'
-);
-
+$stm = $pdo->prepare('INSERT INTO tags (nom) VALUES (?)');
 $stm->execute([$nom]);
+ header('Location:tags.php');
+
 }
 
 
-  $tags =$pdo->query('SELECT * FROM categories');
-    $tag= $tags->fetchAll(PDO:: FETCH_ASSOC);
-// var_dump($tag);
+
+
+
+
+
+
+
 ?>
 
 
@@ -70,23 +78,30 @@ $stm->execute([$nom]);
                     <th>Actions</th>
                 </tr>
             </thead>
-
-            <tbody>
-                <?php
-                 foreach($tag as $tag){
-                    ?>
-                <tr>
-                    <td><?php echo($tag['id'])?></td>
-                    <td><?php echo($tag['nom'])?></td>
+<tbody>
+                   <?php
+   foreach($tag as $tags){
+       ?>
+       <tr>
                     <td>
-                        <button class="edit">Modifier</button>
-                        <button class="delete">Supprimer</button>
+                  <?php echo($tags['id']);?>
+                    </td>
+                    
+                    <td>
+                      <?php echo($tags['nom']);?>
+                    </td>
+                    
+                   <td>
+                     <form method="POST" action="suprtag.php">
+<input type="hidden" name="id" value="<?= (int)$tags['id'] ?>">
+<button type="submit">Supprimer</button>
+</form>
                     </td>
                 </tr>
-
                 <?php
-                 }
-                 ?>
+                    }
+                    ?>
+
             </tbody>
         </table>
     </section>

@@ -1,21 +1,65 @@
 <?php
 include ('database.php');
+$categorie =$pdo->query('SELECT * FROM categories');
+$categories= $categorie->fetchAll(PDO:: FETCH_ASSOC);
+
+
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 var_dump($_POST);
 $nom = $_POST['nom'];
 
-$stm = $pdo->prepare(
-    'INSERT INTO categories (nom) VALUES (?)'
-);
-
+$stm = $pdo->prepare('INSERT INTO categories (nom) VALUES (?)');
 $stm->execute([$nom]);
+ header('Location:categorie.php');
+
+
+
 }
-    $categorie =$pdo->query('SELECT * FROM categories');
-    $categories= $categorie->fetchAll(PDO:: FETCH_ASSOC);
-  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     ?>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -31,9 +75,9 @@ $stm->execute([$nom]);
 <div class="sidebar">
     <h2>ShopManager</h2>
     <a href="dashboard.php">Dashboard</a>
-    <a href="categories.php" class="active">Catégories</a>
-    <a href="tags.php">Tags</a>
-    <a href="produit.php">Produits</a>
+    <a href="categorie.php" class="active">Catégories</a>
+    <a href="backoffice/tags.php">Tags</a>
+    <a href="frontoffice/index.php">Produits</a>
 </div>
 
 <main class="main-content">
@@ -85,8 +129,10 @@ $stm->execute([$nom]);
                     </td>
                     
                    <td>
-                        <button class="edit">Modifier</button>
-                        <button class="delete">Supprimer</button>
+                     <form method="POST" action="suprimer.php">
+<input type="hidden" name="id" value="<?= (int)$categorie['id'] ?>">
+<button type="submit">Supprimer</button>
+</form>
                     </td>
                 </tr>
                 <?php

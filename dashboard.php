@@ -13,7 +13,7 @@
     <h2>ShopManager</h2>
 
     <a href="dashboard.php" class="active">Dashboard</a>
-    <a href="categories.php">Catégories</a>
+    <a href="categorie.php">Catégories</a>
     <a href="tags.php">Tags</a>
     <a href="#">Produits</a>
 </div>
